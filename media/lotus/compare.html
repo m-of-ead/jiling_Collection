@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鎏金铜莲花　|　三视图比对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#181919;color:#ede6d6;font-family:"PingFang SC",sans-serif}button{color:inherit;background:transparent;font:inherit;cursor:pointer;border:1px solid #ffffff36;border-radius:4px;padding:9px 17px}button[aria-pressed=true]{background:#e4c58f;color:#231f19;border-color:#e4c58f}main{display:grid;grid-template-columns:minmax(270px,340px) minmax(360px,min(92vh,1050px));gap:4vw;align-items:center;justify-content:center;padding:4vh 3vw}h1{font:500 37px 'Songti SC',serif;letter-spacing:.06em;margin:14px 0}small{font-size:12px;letter-spacing:.13em;color:#d6b786}p{font-size:14px;color:#bebbb3;line-height:1.88;margin:13px 0}nav{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}hr{border:none;border-top:1px solid #403f3c;margin:21px 0}#frame{position:relative;overflow:hidden;aspect-ratio:1;background:#777;touch-action:none;cursor:ew-resize;user-select:none}#frame img[hidden]{display:none}#frame img{position:absolute;display:block;pointer-events:none}#cut,#stage{position:absolute;inset:0;overflow:hidden}#line{top:0;bottom:0;border-left:2px solid #fff;position:absolute;filter:drop-shadow(0 1px 4px #111)}#line:after{content:"‹  ›";white-space:pre;position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);display:grid;place-items:center;background:#191717b8;border:1px solid #fff;color:#fff;border-radius:100%;font-size:21px;width:39px;height:39px}label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:#d5d2cb;margin:12px 0}input[type=range]{width:100%;accent-color:#e4c58f}input[type=checkbox]{accent-color:#37efba}#refid{letter-spacing:.06em;color:#e4c58f}#oldstroke,#stroke{width:100%;height:100%;inset:0}#remark{min-height:5.5em}a{color:#ceb387;font-size:13px;text-underline-offset:5px}.tag{position:absolute;top:15px;background:#141414b8;letter-spacing:.04em;font-size:13px;padding:6px 12px;border-radius:3px;pointer-events:none}#left{left:15px}#right{right:15px}#stage{transform-origin:50% 50%}#frame.pan{cursor:grab}#numbers{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}#numbers[hidden]{display:none}.number{font:600 1.8cqw/1.5 system-ui;position:absolute;transform:translate(-50%,-50%);box-shadow:0 1px 4px #0006;padding:0 .6cqw;border-radius:.45cqw;background:#151311dc}#stage{container-type:inline-size}#home{padding:7px 10px}#angles button{padding:8px 9px;flex:1;white-space:nowrap}#angles{gap:4px;font-size:14px}
+@media(max-width:810px){main{display:flex;flex-direction:column-reverse;gap:18px;padding:16px}aside,#frame{width:min(100%,570px)}h1{font-size:26px;margin:3px 0}hr{margin:12px 0}button{padding:7px 13px}nav{margin:8px 0}p{margin:7px 0}}
+
+  body{background:#0a1011}
+  main{max-width:1600px;margin:auto}
+  #frame{border-radius:3px}
+  @media(max-width:810px){#frame{max-width:55vh}#angles button{padding-inline:4px}}
+  </style><main><aside><small>THE MET　 /　 22.79.11a, b</small><h1>鎏金铜莲花</h1><p>馆藏照片与现状模型　·　第三版</p><hr>
+<nav id="angles"><button>正面</button><button>背面</button><button>俯视</button><button>柄托</button><button>连柄</button></nav>
+<nav id="mode"><button>分屏</button><button>叠合</button><button>并看轮廓</button></nav>
+<label><span>原片</span><span>模型</span></label><input id="mix" type="range" min="0" max="100" value="50" aria-label="模型占比">
+<label><span>局部放大</span><output id="factor">1.0 ×</output></label><input id="mag" type="range" min="1" max="3" step=".05" value="1" aria-label="放大倍数">
+<label><span><input type="checkbox" id="paths"> 本版轮廓</span><span><input aria-label="分瓣编号" id="ids" type="checkbox"> 分瓣编号</span><button id="home">复位</button></label>
+<label id="prevrow"><span style="color:#ff9979"><input type="checkbox" id="previous"> 叠加第二版轮廓</span><small style="color:#41ffbb">绿色为第三版</small></label>
+<p>拖动分界线，放大后拖动可平移。选择「并看轮廓」可在原片上核对瓣缘。</p>
+<hr><small id="refid"></small><p id="remark"></p><p>相机按照片拟合，标线取自网格投影。编号 A 至 D 从外到内，标出当前视图中可辨的模型分件。遮挡处与厚度为推定。</p>
+<a href="https://www.metmuseum.org/art/collection/search/61114" target="_blank" rel="noreferrer">查看馆方记录 ↗</a>
+</aside>
+<section id="frame"><div id="stage"><img id="model" alt="Blender 现状模型"><div id="cut"><img id="photo" alt="博物馆原图"></div><img id="oldstroke" hidden alt="第二版网格轮廓"><img id="stroke" alt="花瓣网格轮廓"><div id="numbers" hidden></div></div><div id="line"></div><div id="left" class="tag">馆藏原片</div><div id="right" class="tag">Blender 模型</div></section></main>
+<script>
+const D=[{"prev":"prev0.png","name":"正面","labels":[["A0",760,888],["A1",1129,923],["A2",1293,538],["A6",122,606],["A7",319,835],["B0",780,540],["B1",1134,568],["B2",1225,509],["B3",1121,334],["B6",172,549],["B7",483,710],["C0",644,490],["C1",974,542],["C2",1109,433],["C3",1022,295],["C6",235,428],["C7",331,450],["D0",676,292],["D1",922,367],["D2",750,167],["D3",690,167],["D4",614,170],["D5",528,226],["D6",409,377],["D7",486,322]],"ref":"ref0.jpg","model":"model0.webp","stroke":"stroke0.png","frame":[1430,1478,1480],"size":[2752,3668],"modelSize":[2150.4,2688,2000]},{"prev":"prev1.png","name":"背面","labels":[["A1",153,592],["A2",258,655],["A3",553,848],["A4",970,821],["A5",1223,808],["A6",1285,677],["B1",197,467],["B2",240,452],["B3",528,444],["B4",786,1082],["B5",1216,581],["C1",335,352],["C2",329,463],["C3",568,362],["C4",782,487],["C5",1088,423],["C6",1206,462],["D0",727,185],["D1",583,186],["D2",631,279],["D3",801,270],["D4",974,309],["D5",1062,317],["D7",737,210]],"ref":"ref1.jpg","model":"model1.webp","stroke":"stroke1.png","frame":[1415,1478,1480],"size":[2752,3668],"modelSize":[2150.4,2688,2000]},{"prev":"prev2.png","name":"俯视","labels":[["A0",373,329],["A1",162,462],["A2",311,1276],["A3",604,1519],["A4",1246,1415],["A5",1356,1332],["A6",1491,475],["A7",1196,220],["B0",547,214],["B1",228,539],["B2",346,1138],["B3",472,1342],["B4",1088,1416],["B5",1406,1113],["B6",1388,475],["B7",1031,215],["C0",727,262],["C1",401,488],["C2",323,702],["C3",599,1294],["C4",851,1388],["C5",1140,1212],["C6",1382,636],["C7",1070,319],["D0",760,440],["D1",497,702],["D2",619,940],["D3",852,1173],["D4",1136,1006],["D5",1231,808],["D6",1177,579],["D7",1001,645]],"ref":"ref2.jpg","model":"model2.webp","stroke":"stroke2.png","frame":[1810,1374,1680],"size":[3668,2752],"modelSize":[1863.68,1863.68,1374]},{"name":"柄托","labels":[["A0",467,79],["A1",860,75],["A2",991,14],["A6",49,35],["A7",187,69],["B1",748,58],["B7",307,50],["C2",713,107]],"stroke":"stroke3.png","frame":[1430,2410,1040]},{"name":"连柄","labels":[["A0",1080,864],["A1",1449,899],["A2",1613,514],["A6",442,582],["A7",639,811],["B0",1100,516],["B1",1454,544],["B2",1545,485],["B3",1441,310],["B6",492,525],["B7",803,686],["C0",964,466],["C1",1294,518],["C2",1429,409],["C3",1342,271],["C6",555,404],["C7",651,426],["D0",996,268],["D1",1242,343],["D2",1070,143],["D3",1010,143],["D4",934,146],["D5",848,202],["D6",729,353],["D7",806,298]],"stroke":"stroke4.png","frame":[1430,1822,2120]}]
+for(let i of [3,4])D[i]={...D[0],...D[i]}
+const $=id=>document.getElementById(id), pct=n=>n*100+'%', frame=$('frame'), mix=$('mix'), mag=$('mag'), paths=$('paths')
+let view=0,mode=0,dx=0,dy=0,drag
+function activate(group,i){[...$(group).children].forEach((b,k)=>b.setAttribute('aria-pressed',i===k))}
+function place(id,w,h,x,y){Object.assign($(id).style,{width:pct(w),height:pct(h),left:pct(x),top:pct(y)})}
+function setView(i){
+ $('prevrow').style.display=i<3?'flex':'none'
+ $('oldstroke').src=i<3?D[i].prev:D[i].stroke
+ view=i;activate('angles',i)
+ const d=D[i],[x,y,S]=d.frame,[w,h]=d.size,[mw,mh,my]=d.modelSize
+ $('refid').textContent='DP20324'+(i>=3?6:i+6)+'　/　'+d.name
+ $('remark').textContent=['对照正中 A0 的铜绿、左侧 A7 的裂纹和上方内瓣的折转。最高瓣 D2 保留连续曲面。','先看红色馆号所在的 A3，再看左侧露出的 A1、B1、C1 和右侧 A5 的斜缘。','对照左侧外瓣间隙、下方两片的错位和花心的弧形开口。右侧 A6、B6 的外张程度仍有差异。','本轮保留柄托几何。以花托下唇和柄底接座处为两端。黑色展座不计入模型的 162 毫米。','从最高瓣到柄底查看整件比例。照片和模型共用一个缩放比例，拖动分界线可核对柄部和瓣缘。'][i]
+ $('photo').src=d.ref;$('model').src=d.model;$('stroke').src=d.stroke
+ place('photo',w/S,h/S,.5-x/S,.5-y/S)
+ place('model',mw/S,mh/S,.5-mw*.5/S,.5+(my-y-mh*.5)/S)
+ const labels=$('numbers')
+ labels.replaceChildren()
+ for(const [id,l,t] of d.labels) {
+   const b=document.createElement('span')
+   b.className='number'
+   b.textContent=id
+   Object.assign(b.style,{left:pct(l/S),top:pct(t/S),color:{A:'#ffdfa2',B:'#c3dec9',C:'#b2daff',D:'#ffb995'}[id[0]]})
+   labels.appendChild(b)
+ }
+ dx=dy=0;mag.value=1;draw()
+}
+function draw(){
+ const zoom=+mag.value,a=1-mix.value/100,max=(zoom-1)/2
+ dx=Math.max(-max,Math.min(max,dx));dy=Math.max(-max,Math.min(max,dy))
+ $('factor').textContent=zoom.toFixed(2)+' ×'
+ $('stage').style.transform='translate('+pct(dx)+','+pct(dy)+') scale('+zoom+')'
+ frame.classList.toggle('pan',zoom>1)
+ $('cut').style.clipPath=mode===0?'inset(0 '+pct(.5+(.5-a+dx)/zoom)+' 0 0)':'none'
+ $('cut').style.opacity=mode===0?1:a
+ $('line').style.left=pct(a);$('line').hidden=mode!==0
+ $('left').hidden=mode!==0||a<.17;$('right').hidden=mode!==0||a>.83
+ $('oldstroke').hidden=view>2||!$('previous').checked
+ $('stroke').hidden=!paths.checked
+ $('numbers').hidden=!$('ids').checked
+}
+function setMode(i){mode=i;activate('mode',i);paths.checked=i===2;mix.value=i===2?0:50;draw()}
+;[...$('angles').children].forEach((b,k)=>b.onclick=()=>setView(k))
+;[...$('mode').children].forEach((b,k)=>b.onclick=()=>setMode(k))
+$('previous').onchange=()=>{if($('previous').checked){paths.checked=true;mix.value=0}draw()}
+$('ids').onchange=draw
+$('home').onclick=()=>{$('ids').checked=false;$('previous').checked=false;setMode(0);setView(view)}
+paths.onchange=()=>{if(mode===2&&!paths.checked){mode=1;activate('mode',1)}draw()}
+mix.oninput=mag.oninput=draw
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,dx,dy];if(+mag.value===1)frame.onpointermove(e)}
+frame.onpointermove=e=>{if(!drag)return;const r=frame.getBoundingClientRect()
+ if(+mag.value>1){dx=drag[2]+(e.clientX-drag[0])/r.width;dy=drag[3]+(e.clientY-drag[1])/r.height}
+ else mix.value=100-(e.clientX-r.x)/r.width*100;draw()}
+frame.onpointerup=frame.onpointercancel=()=>drag=null
+setMode(0);setView(location.hash==='#back'?1:location.hash==='#top'?2:0)
+</script></html>

@@ -606,6 +606,55 @@ body:not([data-page=gallery]) #traces,body[data-page=map] #sky {display:none}
   #preview-image {height:auto}
 }
 @media(prefers-reduced-motion:reduce){.place,.city-pin:after,#city,#preview{animation:none!important}}
+
+/* Per-work controls keep the gallery, atlas and viewer on one route history. */
+body:not([data-art=lotus]) :is(.views,#compare,#pedestal){display:none}
+.views {display:flex;gap:1.1rem;padding-right:1.5rem;align-items:center;position:relative}
+.views:after {content:"";width:1px;height:1.2rem;position:absolute;right:0;background:#eddaba88}
+.views button {position:relative;font-size:1.29rem;letter-spacing:.1em;white-space:nowrap}
+.views [aria-pressed=true] {color:var(--lit)}
+.views [aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:12%;right:12%;height:1px;background:var(--brass)}
+#compare{gap:.7em;font-size:1.32rem;letter-spacing:.14em}
+#pedestal[aria-pressed=true]{background:#0a0b0c85;color:var(--ink);border-color:var(--edge)}
+#pedestal[aria-pressed=false]{opacity:.75}
+#pedestal[aria-pressed=false]:before{content:"";position:absolute;width:54%;border-top:1.5px solid currentColor;transform:rotate(-45deg)}
+#comparison {padding:0;margin:auto;width:min(97vw,1680px);height:min(96dvh,1150px);max-width:none;max-height:none;background:#0a1011;color:var(--ink);border:1px solid #e2c78a55}
+#comparison::backdrop{background:#000c}
+#comparison iframe{width:100%;height:100%;border:0;display:block}
+#comparison .dismiss {position:absolute;right:10px;top:10px;z-index:2;background:#0b1011c9;border:1px solid #e7ca8855;border-radius:50%;width:40px;height:40px}
+#comparison svg {width:19px;height:19px}
+body[data-art=lotus] .swatch.aged{background:linear-gradient(125deg,#5c3518,#90632c 35%,#659786 59%,#8b5820)}
+body[data-art=lotus] .swatch.mend{background:linear-gradient(125deg,#84643f,#c9974f 35%,#96681d 68%,#493d2d)}
+body[data-art=lotus] .swatch.cast{background:radial-gradient(ellipse at 30% 30%,#fff2be,#efbd61 38%,#96500b 74%,#f2c678)}
+body[data-art=lotus] .caption h1{font-size:min(4rem,4.05vw);white-space:nowrap}
+#enter h1{letter-spacing:.55em;margin-right:-.55em}
+#enter{white-space:nowrap}
+#archive [data-compare]{margin:1.2em 0 .5em}
+@media(max-aspect-ratio:1.45) and (orientation:landscape){
+  body[data-art=lotus] .caption{left:4%}
+  body[data-art=lotus] .caption h1{font-size:3.5vw}
+  body[data-art=lotus] .museum{font-size:min(1.24rem,1.8vw)}
+}
+@media(max-width:800px),(max-aspect-ratio:1.1){
+  .views{gap:.4rem;padding-right:.9rem;margin-right:.5rem}
+  #compare span,body[data-art=lotus] #details span{display:none}
+  .views button{font-size:max(13px,1.28rem)}
+  body[data-art=lotus] .caption h1{font-size:clamp(20px,6.6vw,33px)}
+  #enter h1{font-size:clamp(24px,7.1vw,38px);letter-spacing:.33em;margin-right:-.33em}
+}
+@media(max-width:540px){
+  body[data-art=lotus] #return span{display:none}
+  body[data-art=lotus] #return{width:32px}
+  body[data-art=lotus] .views {gap:0}
+  body[data-art=lotus] .actions button{min-width:clamp(32px,10.6vw,44px)}
+  body[data-art=lotus] .tools{gap:clamp(12px,4.6vw,22px)}
+  body[data-art=lotus] .tools button{width:clamp(36px,5dvh,48px);height:clamp(36px,5dvh,48px)}
+}
+@media(max-height:550px) and (orientation:landscape){
+  body[data-art=lotus] .caption h1{font-size:6.4vh}
+  body[data-art=lotus] .tools{gap:5px}
+  #enter h1{font-size:6.4vh}
+}
 </style>
 </head>
 <body class="waiting" data-page="gallery"><svg aria-hidden="true" class="definitions"><defs>
@@ -632,8 +681,8 @@ body:not([data-page=gallery]) #traces,body[data-page=map] #sky {display:none}
   <div id="rail" role="group" aria-label="拖动浏览，点击藏品查看详情"></div>
   <div class="legend">
     <button id="prev" aria-label="上一视角"><svg><use href="#left"/></svg></button>
-    <a id="enter" href="#nao" aria-label="进入青铜铙详情"><h1>青铜铙</h1>
-    <p>西周　·　芝加哥艺术博物馆</p></a>
+    <a id="enter" href="#lotus" aria-label="进入鎏金铜莲花详情"><h1>鎏金铜莲花</h1>
+    <p>唐代　·　大都会艺术博物馆</p></a>
     <button id="next" aria-label="下一视角"><svg><use href="#angle"/></svg></button>
   </div>
   <button id="gallery-play" class="round" aria-label="暂停展厅动画"><svg><use href="#pause"/></svg></button>
@@ -673,7 +722,62 @@ body:not([data-page=gallery]) #traces,body[data-page=map] #sky {display:none}
     <button id="visit-city">查看城市</button>
   </div>
 </dialog>
-
+<template id="flower-tools">
+  <div class="views" role="group" aria-label="莲花视角">
+    <button aria-pressed="true" aria-keyshortcuts="F" title="正面（F）">正面</button>
+    <button aria-pressed="false" aria-keyshortcuts="B" title="背面（B）">背面</button>
+    <button aria-pressed="false" aria-keyshortcuts="T" title="俯视（T）">俯视</button>
+    <button aria-pressed="false" aria-keyshortcuts="S" title="侧面（S）">侧面</button>
+  </div>
+  <button id="pedestal" aria-label="隐藏展座" aria-pressed="true" aria-keyshortcuts="P">
+    <svg viewBox="0 0 32 32" stroke-linejoin="round"><path d="m3 11 13-6 13 6-13 6Z M3 11v9l13 7 13-7v-9M16 17v10"/></svg>
+  </button>
+  <button id="compare" data-compare aria-haspopup="dialog" aria-label="三视图比对">
+    <svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M16 1V31M8 16h5m-2-2 2 2-2 2m13-2h-5m2-2-2 2 2 2"/></svg>
+    <span>三视图比对</span>
+  </button>
+</template>
+<dialog id="comparison" aria-label="莲花三视图比对">
+  <button class="dismiss" aria-label="关闭比对" autofocus><svg><use href="#close"/></svg></button>
+  <iframe title="莲花馆藏原片与第三版模型比对"></iframe>
+</dialog>
+<template id="lotus-record"><article>
+      <h3>鎏金铜莲花 <i lang="en">Lotus</i></h3>
+      <p>铜质花瓣层层相叠，外瓣挺起，内瓣向中心收拢。正面的花瓣还留有一块青绿色铜锈，背面可见红色馆藏编号。俯视时，花心留有不规则的开口。</p>
+      <dl>
+        <dt>年代</dt><dd>唐代（618—907 年）</dd>
+        <dt>地区</dt><dd>中国</dd>
+        <dt>材质</dt><dd>鎏金青铜</dd>
+        <dt>尺寸</dt><dd>高 10.2 厘米，径 10.8 厘米<br>连座高 16.2 厘米</dd>
+        <dt>收藏</dt><dd>大都会艺术博物馆 · 亚洲艺术部<br><span lang="en">Rogers Fund, 1922</span></dd>
+        <dt>馆藏号</dt><dd>22.79.11a, b</dd>
+      </dl>
+      <h4>馆藏照片</h4>
+      <div class="references">
+        <button aria-label="放大查看正面照片" aria-haspopup="dialog" aria-controls="photo">
+          <img decoding="async" data-src="media/lotus/ref0.jpg" alt="莲花正面，前排花瓣上留有残金和铜绿">
+          <span>正面 <svg aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button aria-label="放大查看背面照片" aria-haspopup="dialog" aria-controls="photo">
+          <img decoding="async" data-src="media/lotus/ref1.jpg" alt="莲花背面，花瓣下缘和托部有红色编号">
+          <span>背面 <svg aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button aria-label="放大查看俯视照片" aria-haspopup="dialog" aria-controls="photo">
+          <img decoding="async" data-src="media/lotus/ref2.jpg" alt="莲花俯视，内层花瓣相叠，中央留孔">
+          <span>俯视 <svg aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <p>图片由大都会艺术博物馆开放提供。点击照片可查看原图细节。</p>
+      <button type="button" class="source" data-compare>查看三视图比对 <svg aria-hidden="true"><use href="#angle"/></svg></button><h4>数字复原说明</h4>
+      <p>模型参考馆方著录尺寸与三张照片制作。根据瓣缘的走向和相互遮挡关系，推定花瓣分为 4 组，每组 8 片。照片无法确认被遮住的花瓣数量、铜片厚度和原有鎏金范围。</p>
+      <p>正面、背面和俯视对应上方三张馆藏照片。侧面从正面转过 90°，可查看花瓣的弧度和厚度。黑色方形展座可单独隐藏。</p>
+      <ul>
+        <li><span class="swatch aged"></span><div><strong>馆藏现状</strong>保留残缺的瓣缘、斑驳的鎏金、铜锈和红色馆号。</div></li>
+        <li><span class="swatch mend"></span><div><strong>缺损修补</strong>参照相邻花瓣的轮廓补齐残缘，保留旧色和馆号。</div></li>
+        <li><span class="swatch cast"></span><div><strong>初成推演</strong>移去馆号与锈蚀，推演器物鎏金完整时的光泽。</div></li>
+      </ul>
+      <a class="source" href="https://www.metmuseum.org/art/collection/search/61114" target="_blank" rel="noopener noreferrer">查看大都会艺术博物馆原始记录 <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </article></template>
   <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <symbol id="info" viewBox="0 0 32 32">
@@ -826,6 +930,6 @@ body:not([data-page=gallery]) #traces,body[data-page=map] #sky {display:none}
   </dialog>
 
   <script type="application/json" id="archive-data">{"online":{"avif":"data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANZtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAAA+gABAAAAAAAAACEAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABhdjAxAAAAAA5waXRtAAAAAAABAAAAVmlwcnAAAAA4aXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAABZpcG1hAAAAAAAAAAEAAQOBAgMAAAApbWRhdBIACgc4ADaQENBpMhQZQmMEwAA0IgSQQMwpuCPKZnvTUA==","legacy":{"small":{"url":"assets/small-patina.jpg?v=46cc202288b0","size":593383},"rgb":{"url":"assets/patina.jpg?v=dbc86c98fa76","size":6329447},"rough":{"url":"assets/rough.jpg?v=e6d099404eb0","size":929303}},"first":{"mesh":{"url":"assets/preview.bin?v=8e236d41dd33","size":2112391,"parts":[{"name":"field","count":66655,"indices":388902,"vertices":638035,"faces":153776},{"name":"brow","count":23420,"indices":130374,"vertices":223443,"faces":51475},{"name":"cavity","count":5068,"indices":19950,"vertices":38429,"faces":7503},{"name":"floor","count":3525,"indices":10758,"vertices":15603,"faces":3712},{"name":"bore","count":3620,"indices":11298,"vertices":15877,"faces":3948},{"name":"sole","count":3521,"indices":10740,"vertices":21589,"faces":3856},{"name":"collar","count":13329,"indices":69234,"vertices":116808,"faces":26706},{"name":"shoulder","count":3517,"indices":10710,"vertices":17130,"faces":3730},{"name":"lost0","count":4235,"indices":22824,"vertices":39083,"faces":8946},{"name":"whole0","count":4236,"indices":22830,"vertices":38643,"faces":8925},{"name":"lost1572","count":4241,"indices":22860,"vertices":39202,"faces":8920},{"name":"whole1572","count":4245,"indices":22884,"vertices":38926,"faces":8977},{"name":"fresh","count":78208,"indices":458394,"vertices":705802,"faces":181459},{"name":"freshcavity","count":5068,"indices":19950,"vertices":34376,"faces":7512},{"name":"freshfloor","count":3488,"indices":10536,"vertices":13192,"faces":3585},{"name":"freshbore","count":3609,"indices":11244,"vertices":12923,"faces":3884},{"name":"freshsole","count":3482,"indices":10506,"vertices":14640,"faces":3631},{"name":"freshcollar","count":13324,"indices":69234,"vertices":107564,"faces":26386},{"name":"freshshoulder","count":3495,"indices":10572,"vertices":12977,"faces":3584}],"light":true},"rgb":{"url":"assets/small-patina.avif?v=d2883346268d","size":445212},"normal":{"url":"assets/small-normal.jpg?v=857bdd103273","size":48543},"rough":{"url":"assets/small-rough.jpg?v=87fcc627cfd2","size":69709}},"aged":{"url":"assets/relief.bin?v=b235ede8b1d3","size":5322607,"parts":[{"name":"field","count":256660,"indices":1528440,"vertices":2712255,"faces":606027},{"name":"brow","count":87046,"indices":512130,"vertices":947456,"faces":202586},{"name":"cavity","count":14800,"indices":78234,"vertices":167136,"faces":30651},{"name":"floor","count":5651,"indices":23448,"vertices":48597,"faces":9068},{"name":"bore","count":7049,"indices":31722,"vertices":62069,"faces":12064},{"name":"sole","count":4634,"indices":17412,"vertices":50504,"faces":6697},{"name":"collar","count":47091,"indices":271506,"vertices":498409,"faces":106381},{"name":"shoulder","count":6192,"indices":26676,"vertices":58054,"faces":10381},{"name":"lost0","count":15391,"indices":89760,"vertices":165508,"faces":34236},{"name":"whole0","count":15391,"indices":89760,"vertices":162283,"faces":34453},{"name":"lost1572","count":15391,"indices":89760,"vertices":165498,"faces":34585},{"name":"whole1572","count":15391,"indices":89760,"vertices":163306,"faces":34758}],"light":false},"cast":{"url":"assets/cast.bin?v=3928d6789332","size":3963211,"parts":[{"name":"fresh","count":301457,"indices":1797624,"vertices":3035386,"faces":716379},{"name":"freshcavity","count":14788,"indices":78228,"vertices":153419,"faces":30918},{"name":"freshfloor","count":5653,"indices":23448,"vertices":45338,"faces":8975},{"name":"freshbore","count":7049,"indices":31722,"vertices":59325,"faces":12107},{"name":"freshsole","count":4638,"indices":17418,"vertices":42715,"faces":6647},{"name":"freshcollar","count":47078,"indices":271500,"vertices":472973,"faces":107117},{"name":"freshshoulder","count":6200,"indices":26676,"vertices":51546,"faces":10170}],"light":false},"normal":{"url":"assets/normal.jpg?v=056927c5347b","size":2694237},"rough":{"url":"assets/rough.avif?v=3c26532a4c7a","size":695622},"rgb":{"url":"assets/patina.avif?v=3b9669dcd420","size":4162509}}}</script>
-  <script type="module" src="viewer.js?v=fcd0a1ed484f" onerror="document.getElementById('phase').textContent='展台载入失败';document.getElementById('retry').hidden=false"></script>
+  <script type="module" src="viewer.js?v=2890c2245169" onerror="document.getElementById('phase').textContent='展台载入失败';document.getElementById('retry').hidden=false"></script>
 </body>
 </html>
