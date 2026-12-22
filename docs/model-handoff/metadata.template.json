@@ -1,0 +1,66 @@
+{
+  "id": null,
+  "name": null,
+  "nameEn": null,
+  "era": null,
+  "material": null,
+  "accession": null,
+  "objectUrl": null,
+  "creditLine": null,
+  "museum": {
+    "id": null,
+    "name": null,
+    "city": null,
+    "country": null,
+    "lat": null,
+    "lon": null,
+    "locationSource": null
+  },
+  "dimensionsCm": {
+    "height": null,
+    "width": null,
+    "depth": null,
+    "diameter": null,
+    "heightWithStand": null,
+    "scope": null
+  },
+  "orientation": {
+    "frontReference": null,
+    "anchor": null,
+    "displayStandNodes": []
+  },
+  "states": [
+    {
+      "name": "馆藏现状",
+      "file": "work/1.glb",
+      "changes": null,
+      "evidence": null
+    },
+    {
+      "name": "缺损修补",
+      "file": "work/2.glb",
+      "changes": null,
+      "evidence": null
+    },
+    {
+      "name": "初成推演",
+      "file": "work/3.glb",
+      "changes": null,
+      "evidence": null
+    }
+  ],
+  "references": [
+    {
+      "view": null,
+      "sourceUrl": null,
+      "imageId": null,
+      "credit": null,
+      "rights": null,
+      "rightsUrl": null,
+      "publicUse": null
+    }
+  ],
+  "inferred": [],
+  "unknown": [],
+  "keywords": []
+}

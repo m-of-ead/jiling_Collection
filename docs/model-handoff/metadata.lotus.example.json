@@ -1,0 +1,102 @@
+{
+  "id": "lotus",
+  "name": "鎏金铜莲花",
+  "nameEn": "Lotus",
+  "era": "唐代（618–907）",
+  "material": "鎏金青铜",
+  "accession": "22.79.11a, b",
+  "objectUrl": "https://www.metmuseum.org/art/collection/search/61114",
+  "creditLine": "Rogers Fund, 1922",
+  "museum": {
+    "id": "met",
+    "name": "大都会艺术博物馆",
+    "city": "纽约",
+    "country": "美国",
+    "lat": 40.77944,
+    "lon": -73.96306,
+    "locationSource": "https://www.metmuseum.org/plan-your-visit/met-fifth-avenue"
+  },
+  "dimensionsCm": {
+    "height": 10.2,
+    "width": null,
+    "depth": null,
+    "diameter": 10.8,
+    "heightWithStand": 16.2,
+    "scope": "馆方著录高 10.2、连座高 16.2。第三版将前者对应花体与承盘，后者对应花体连金属柄托。另加的 2 厘米黑色展台不计入馆方尺寸。"
+  },
+  "orientation": {
+    "frontReference": "DP203246",
+    "anchor": "金属柄托底端中心，Y=0。现代黑色展台向下延伸至 Y=-0.02 米。",
+    "displayStandNodes": [
+      "Mount_Felt",
+      "Mount_Pin",
+      "Mount_Platform"
+    ]
+  },
+  "states": [
+    {
+      "name": "馆藏现状",
+      "file": "work/1.glb",
+      "changes": "保留残缘、铜绿、残金和红色馆号。",
+      "evidence": "按 DP203246、DP203247、DP203248 三个视角拟合。"
+    },
+    {
+      "name": "缺损修补",
+      "file": "work/2.glb",
+      "changes": "补配部分花瓣残缘，修整托沿，保留旧色。",
+      "evidence": "参照相邻花瓣走向和可见的边界推定。"
+    },
+    {
+      "name": "初成推演",
+      "file": "work/3.glb",
+      "changes": "推演鎏金完整时的外观，移除后加馆号和锈蚀。",
+      "evidence": "依据馆方材质记录与残存鎏金。光泽和颜色为视觉推演。"
+    }
+  ],
+  "references": [
+    {
+      "view": "正面",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/61114",
+      "imageId": "DP203246",
+      "credit": "The Metropolitan Museum of Art, Rogers Fund, 1922",
+      "rights": "Public Domain",
+      "rightsUrl": "https://www.metmuseum.org/art/collection/search/61114",
+      "publicUse": true
+    },
+    {
+      "view": "背面",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/61114",
+      "imageId": "DP203247",
+      "credit": "The Metropolitan Museum of Art, Rogers Fund, 1922",
+      "rights": "Public Domain",
+      "rightsUrl": "https://www.metmuseum.org/art/collection/search/61114",
+      "publicUse": true
+    },
+    {
+      "view": "俯视",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/61114",
+      "imageId": "DP203248",
+      "credit": "The Metropolitan Museum of Art, Rogers Fund, 1922",
+      "rights": "Public Domain",
+      "rightsUrl": "https://www.metmuseum.org/art/collection/search/61114",
+      "publicUse": true
+    }
+  ],
+  "inferred": [
+    "外至内按四组各八片建模，部分重叠关系为推定。",
+    "金属柄托与馆方连座高度的对应关系为建模解释。"
+  ],
+  "unknown": [
+    "内层被遮挡的瓣缘与厚度",
+    "原始鎏金的确切覆盖范围",
+    "缺少独立侧面照片"
+  ],
+  "keywords": [
+    "莲花",
+    "蓮花",
+    "Lotus",
+    "鎏金",
+    "唐代",
+    "The Met"
+  ]
+}
