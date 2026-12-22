@@ -441,7 +441,7 @@ body[data-page=detail] .topbar{z-index:1}
 .filters input::placeholder {color:#b8ada0}
 .filters input::-webkit-search-cancel-button{display:none}
 #plates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw 2vw}
-#plates a {text-align:center;display:block;min-width:0}
+#plates a {text-align:center;display:block;min-width:0;container-type:inline-size}
 .art {height:clamp(245px,43vh,590px);display:flex;justify-content:center;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#242727,#101213 65%,#0b0d0e);position:relative}
 .art:after {content:"";position:absolute;inset:0;border:1px solid #e9cc9410;transition:border-color .3s}
 .art img {width:100%;height:96%;object-fit:contain;transition:transform .5s;mix-blend-mode:lighten}
@@ -502,6 +502,10 @@ body[data-page=detail] .topbar{z-index:1}
 
 }
 @media(max-width:370px){#mast .identity span{font-size:11px}#enter p{font-size:11px}#mast .identity b{font-size:15px}#mast .utilities button{min-width:28px;width:29px}}
+@container (max-width:270px) {
+ #plates h3 {font-size:clamp(12px,8.7cqi,21px);letter-spacing:.03em}
+ #plates p {font-size:clamp(11px,7.4cqi,14px);letter-spacing:0}
+}
 @media(prefers-reduced-motion:reduce){#sky,#view,.exhibit,.pane,.art img {animation:none!important;transition:none!important}}
 #sky,#gallery,#mast{transition:opacity .4s ease}
 .departing #sky,.departing #gallery,.departing #mast{opacity:0;pointer-events:none}
@@ -694,7 +698,7 @@ body[data-art=lotus] .caption h1{font-size:min(4rem,4.05vw);white-space:nowrap}
     <div class="filters">
       <label class="dropdown"><select id="place" aria-label="馆藏地"><option value="">馆藏地</option></select><svg><use href="#angle"/></svg></label>
       <label class="dropdown"><select id="era" aria-label="朝代"><option value="">朝代</option></select><svg><use href="#angle"/></svg></label>
-      <label class="input"><svg><use href="#lens"/></svg><input id="query" type="search" aria-label="搜索藏品名称、年代、馆藏地或编号" placeholder="搜索藏品、年代、馆藏地或编号" autocomplete="off"><button hidden id="clear" aria-label="清除搜索"><svg><use href="#close"/></svg></button></label>
+      <label class="input"><svg><use href="#lens"/></svg><input id="query" type="search" aria-label="搜索藏品名称、年代、馆藏地或编号" placeholder="名称、年代、馆藏地或编号" autocomplete="off"><button hidden id="clear" aria-label="清除搜索"><svg><use href="#close"/></svg></button></label>
     </div>
     <div id="plates"></div>
     <div id="nothing" hidden>未找到匹配的藏品<button id="all">清除筛选</button></div>
