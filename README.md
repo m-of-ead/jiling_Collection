@@ -13,7 +13,7 @@
 
 ## 观音造像 · Work in Progress
 
-- **观音坐像 V10**　依据芝加哥艺术博物馆的多角度照片及[馆方专题](https://www.artic.edu/interactive-features/uncovering-the-many-faces-of-guanyin)重建。可在[旧彩修复](https://m-of-ead.github.io/jiling_Collection/guanyin-seated/?state=0)与[补色焕新](https://m-of-ead.github.io/jiling_Collection/guanyin-seated/?state=1)之间切换。两版造型一致，宋代原始设色仍待考。The Art Institute of Chicago, Lucy Maud Buckingham Collection, 1923.921。
+- **观音坐像 V10**　依据芝加哥艺术博物馆的多角度照片及[馆方专题](https://www.artic.edu/interactive-features/uncovering-the-many-faces-of-guanyin)重建。可在[旧彩修复](https://m-of-ead.github.io/jiling_Collection/guanyin-seated/?state=0)与[补色焕新](https://m-of-ead.github.io/jiling_Collection/guanyin-seated/?state=1)之间切换。两版共用同一造型和长方形木展座，像高 158 厘米，现代展座另计。宋代原始设色仍待考。The Art Institute of Chicago, Lucy Maud Buckingham Collection, 1923.921。
 - **十一面观音菩萨立像 V06**　[馆藏现状](https://m-of-ead.github.io/jiling_Collection/guanyin-standing/?state=0)与 [A 持莲瓶](https://m-of-ead.github.io/jiling_Collection/guanyin-standing/?state=1)、[B 右手举](https://m-of-ead.github.io/jiling_Collection/guanyin-standing/?state=2)、[C 左手举](https://m-of-ead.github.io/jiling_Collection/guanyin-standing/?state=3)为独立状态。手势、披帛、背部衣纹、白毫和部分冠饰为推测。馆藏照片和[扫描模型](https://sketchfab.com/3d-models/198153-eleven-headed-guanyin-a8581040a43346718e1daadca397f3d0)来自 The Cleveland Museum of Art, Purchase from the J. H. Wade Fund, 1981.53（CC0）。补配手部使用 [MakeHuman Community hm08](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj) 的基础网格和权重（CC0）。
 - 展厅使用轻量预览，进入详情才下载对应方案。地图中，芝加哥艺术博物馆的卡片可切换观音坐像和青铜铙。克利夫兰[街区数据](media/cleveland.json)含来源与许可说明，地图使用 [OpenFreeMap](https://openfreemap.org/) 和 [© OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)的数据。
 
